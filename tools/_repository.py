@@ -8,11 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def sha256(path):
-    value = hashlib.sha256()
+    digest = hashlib.sha256()
     with Path(path).open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            value.update(chunk)
-    return value.hexdigest()
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def git_files():
@@ -32,9 +32,12 @@ def git_files():
             if not (ROOT / name).is_file():
                 raise RuntimeError(f"Submission file is missing: {name}")
         return sorted(names)
-    raw = subprocess.check_output(
+    git_output = subprocess.check_output(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT)
-    names = sorted({name for name in raw.decode("utf-8").split("\0") if name and (ROOT / name).is_file()})
+    names = sorted({
+        name for name in git_output.decode("utf-8").split("\0")
+        if name and (ROOT / name).is_file()
+    })
     if not names:
         return []
     result = subprocess.run(["git", "check-ignore", "--no-index", "--stdin", "-z"],

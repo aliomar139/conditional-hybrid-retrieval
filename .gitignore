@@ -52,6 +52,7 @@ dist/
 /cascaded-blended-rag/results/**/additional_repetitions.jsonl
 /cascaded-blended-rag/results/*_cache.json
 /cascaded-blended-rag/results/squad_top5_for_colab.json
+/squad_top5_for_colab.json
 /cascaded-blended-rag/results/nfcorpus_train_coverage_features.jsonl
 /cascaded-blended-rag/results/nfcorpus_retention_train_predictions.jsonl
 /cascaded-blended-rag/results/router_training_scifact.jsonl

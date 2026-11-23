@@ -1,7 +1,6 @@
 # Finish this version of the project
 
-Next action: open the [final HTML showcase](../../final_results/research_showcase.html),
-then review the [paper and slide deck](../../final_results/README.md).
+Open the [four-page overview](../../final_results/research_showcase_4page.pdf), then review the [paper and presentation notes](../../final_results/README.md).
 No new Kaggle upload, dataset title or benchmark is needed for these results.
 
 ## Prepared

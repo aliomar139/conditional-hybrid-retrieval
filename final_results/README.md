@@ -9,13 +9,9 @@ not require a Kaggle session or model downloads.
 | File | What it contains |
 |:--|:--|
 | [Research paper](conditional_retrieval_paper.pdf) | 9-page report with method, evaluation, limitations and references |
-| [HTML showcase](research_showcase.html) | Ten-section presentation; use the on-screen arrows or Left/Right keys. â€œRead full pageâ€ switches to continuous reading. |
-| [Presentation PDF](research_presentation.pdf) | 23-slide presentation at 3840 Ã— 2160 slide render resolution |
-| [Showcase PDF](research_showcase.pdf) | Ten-page printable version of the HTML showcase |
+| [HTML paper](conditional_retrieval.html) | Browser version of the manuscript |
+| [Presentation script](presentation_script.md) | Notes for discussing the submitted work |
 | [Four-page research showcase](research_showcase_4page.pdf) | Short PDF covering the base paper, reproduction, contribution and implementation, and future work with references |
-| [Editable presentation](research_presentation.pptx) | PowerPoint deck with editable text, tables, charts and speaker notes |
-| [Speaker notes](presentation_notes.md) | Talk track and evidence references for the presentation |
-| [HTML showcase speaking script](showcase_speaking_script.md) | 10 presentation slides split across three presenters (3, 3 and 4 slides) with balanced talk time |
 | [Release manifest](RELEASE_MANIFEST.json) | File hashes and the scope of the released evidence |
 
 Authors: Ali Omar, Abdallah Mestrah and Abbas Yazbek. Supervisor: Dr. Ahmad

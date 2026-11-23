@@ -8,10 +8,10 @@ This repository contains our reproduction of the blended retrieval approach from
 
 ## Start here
 
-- [Final results and experiment index](final_results/README.md): paper, showcase, slide deck, PDFs, and links to all 32 experiment scripts.
+- [Final results and experiment index](final_results/README.md): paper, showcase, and links to all 32 experiment scripts.
 - [Research paper](final_results/conditional_retrieval_paper.pdf)
-- [HTML research showcase](final_results/research_showcase.html)
-- [Editable presentation](final_results/research_presentation.pptx)
+- [Four-page overview](final_results/research_showcase_4page.pdf)
+- [HTML paper](final_results/conditional_retrieval.html)
 - [Numbered experiment scripts](cascaded-blended-rag/experiments/)
 - [Code and implementation notes](cascaded-blended-rag/README.md)
 - [Reproduction guide](docs/reproducibility/README.md)
@@ -41,7 +41,15 @@ The indexed fusion implementation also changes the baseline cost, so speedups ag
 
 ## Reproduce and inspect
 
-To review the saved evidence and regenerate report figures, follow the [reproduction guide](docs/reproducibility/README.md). It describes the required inputs and how to restore ignored data. The final PDFs and reports are already included, so reading the results does not require running the benchmarks.
+Open the paper or the four-page overview to review the results without installing anything. To rebuild the figures from the saved reports, run these commands with Python 3.12 from the repository root.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements/analysis.txt
+.\.venv\Scripts\python.exe cascaded-blended-rag/experiments/32_prepare_report_assets.py
+```
+
+On macOS or Linux, use `.venv/bin/python` for the last two commands. The figures and comparison tables go to `docs/figures/`. This step uses saved reports. For new retrieval timings or per-query verification, use the [reproduction guide](docs/reproducibility/README.md) and the [Kaggle workflows](notebooks/README.md). They explain how to obtain the corpora, models, and benchmark exports.
 
 Run the repository audit and build a shareable archive with:
 
