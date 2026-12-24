@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does every query need every retriever? Conditional Hybrid Retrieval</title>
+<meta name="description" content="Search 5,183 science abstracts and watch a small trained gate decide whether keyword search is enough or two neural searches should run too.">
+<meta property="og:title" content="Does every query need every retriever?">
+<meta property="og:description" content="Watch a small trained gate decide whether keyword search is enough.">
+<meta property="og:image" content="https://aliomar139.github.io/rag-research/docs/images/social.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the demo</a>
+<header class="top">
+  <span class="brand">Conditional Hybrid Retrieval</span>
+  <nav aria-label="Project">
+    <a href="final_results/conditional_retrieval_paper.pdf">Paper</a>
+    <a href="final_results/conditional_retrieval.html">Slides</a>
+    <a href="https://github.com/aliomar139/rag-research">Code</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="intro">
+    <h1>Does every query need every retriever?</h1>
+    <p class="lead">Keyword search runs first. A small trained gate then decides whether two slower neural searches are likely to find more. Try it on 5,183 science abstracts.</p>
+
+    <form id="search" role="search">
+      <label for="query">Scientific claim</label>
+      <div class="field">
+        <input id="query" type="search" autocomplete="off" maxlength="300" spellcheck="false" aria-describedby="hint">
+        <button type="submit">Search</button>
+      </div>
+      <p id="hint" class="hint"></p>
+    </form>
+    <ul id="matches" class="matches" aria-label="Claims to try"></ul>
+    <p id="message" class="message" role="status"></p>
+  </section>
+
+  <noscript><p class="message">This demo needs JavaScript. The paper and slides linked above work without it.</p></noscript>
+
+  <div id="result" hidden>
+    <section class="decision" aria-labelledby="verdict">
+      <p id="claim" class="claim"></p>
+      <h2 id="verdict" tabindex="-1"></h2>
+      <p id="reason" class="reason"></p>
+
+      <fieldset class="choices" id="targets">
+        <legend>Share of full-fusion recall the gate was tuned to keep</legend>
+      </fieldset>
+
+      <div class="gate" id="gate" role="img"></div>
+
+      <h3>Time spent</h3>
+      <div id="timeline"></div>
+      <p id="timenote" class="note"></p>
+    </section>
+
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">What each search returned</h2>
+      <div id="judged"></div>
+      <fieldset class="choices" id="methods">
+        <legend>Ranking to show</legend>
+      </fieldset>
+      <ol id="ranking" class="ranking"></ol>
+    </section>
+  </div>
+
+  <section id="overall" aria-labelledby="overall-title" hidden>
+    <h2 id="overall-title">Across all 300 test claims</h2>
+    <p class="prose" id="overall-text"></p>
+    <figure>
+      <div id="chart" class="chart"></div>
+      <figcaption id="chart-note" class="note"></figcaption>
+    </figure>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results for every method">
+      <table id="summary"></table>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <h2 id="limits-title">What this does and does not show</h2>
+    <ul class="prose limits">
+      <li>It finds documents. It does not write answers or decide whether a claim is true, and some of the test claims are false on purpose. Nothing here is medical advice.</li>
+      <li>The gate was trained on NFCorpus, a nutrition collection, and is used here on SciFact without retraining. The percentages were tuned on the training data, so they are aims, not guarantees.</li>
+      <li>These numbers come from one computer and this small collection. The measured results of the study, on other datasets, are in the paper.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Ali Omar, Abdallah Mestrah and Abbas Yazbek. Supervised by Dr. Ahmad Abboud, Lebanese University.</p>
+  <p>Abstracts and claims from <a href="https://huggingface.co/datasets/allenai/scifact">SciFact</a>. Neural searches use <a href="https://huggingface.co/naver/splade-cocondenser-ensembledistil">SPLADE</a> and <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">MiniLM</a>. SciFact and SPLADE are for non-commercial use.</p>
+</footer>
+</body>
+</html>

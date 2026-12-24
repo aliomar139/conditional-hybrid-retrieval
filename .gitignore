@@ -85,3 +85,9 @@ desktop.ini
 *~
 *.log
 *.tmp
+
+# Demo: downloaded data, built indexes and the assembled site
+/demo/.cache/
+!/demo/index/*.npy
+!/demo/index/*.npz
+/_site/
