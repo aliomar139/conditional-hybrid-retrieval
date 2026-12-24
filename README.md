@@ -2,11 +2,11 @@
 
 **A search pipeline that runs keyword search first, then decides whether slower neural search is worth the time for that query.**
 
-[![Tests](https://github.com/aliomar139/rag-research/actions/workflows/tests.yml/badge.svg)](https://github.com/aliomar139/rag-research/actions/workflows/tests.yml)
+[![Tests](https://github.com/aliomar139/conditional-hybrid-retrieval/actions/workflows/tests.yml/badge.svg)](https://github.com/aliomar139/conditional-hybrid-retrieval/actions/workflows/tests.yml)
 
 ![The demo: a claim is searched, the gate compares the predicted gain with its limit, and the skipped steps are shown](docs/images/demo.gif)
 
-[**Open the demo**](https://aliomar139.github.io/rag-research/) · [Paper](final_results/conditional_retrieval_paper.pdf) · [Slides](https://aliomar139.github.io/rag-research/final_results/conditional_retrieval.html) · [Four-page summary](final_results/research_showcase_4page.pdf)
+[**Open the demo**](https://aliomar139.github.io/conditional-hybrid-retrieval/) · [Paper](final_results/conditional_retrieval_paper.pdf) · [Slides](https://aliomar139.github.io/conditional-hybrid-retrieval/final_results/conditional_retrieval.html) · [Four-page summary](final_results/research_showcase_4page.pdf)
 
 The online demo replays real results for 300 test claims. To search for anything you like, run it on your computer.
 
@@ -15,8 +15,8 @@ The online demo replays real results for 300 test claims. To search for anything
 You need Python 3.12 and about 4 GB of free disk space. No GPU is needed.
 
 ```bash
-git clone https://github.com/aliomar139/rag-research.git
-cd rag-research
+git clone https://github.com/aliomar139/conditional-hybrid-retrieval.git
+cd conditional-hybrid-retrieval
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r demo/requirements.txt
