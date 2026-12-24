@@ -586,7 +586,7 @@ If asked "What did your project contribute?", you can say:
 
 ## 14. If I am asked about an implementation step, where do I find it?
 
-Use this section during questions about the code. Every folder below is relative to the repository root, `C:\Users\user\Desktop\rag-research-alone`. Click the file link, or press **Ctrl+P** in VS Code and type its filename. Use **Ctrl+F** to find the function named in the explanation.
+Use this section during questions about the code. Every folder below is relative to the repository root. Click the file link, or press **Ctrl+P** in VS Code and type its filename. Use **Ctrl+F** to find the function named in the explanation.
 
 ### Preparing the data and running the retrievers
 

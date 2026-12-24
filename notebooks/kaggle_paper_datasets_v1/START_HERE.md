@@ -3,7 +3,7 @@
 ## First action: upload this file
 
 ```text
-C:\Users\user\Desktop\rag-research-alone\notebooks\kaggle_paper_datasets_v1\paper_datasets_frozen_source_20261020_a7c4_v1.zip
+notebooks\kaggle_paper_datasets_v1\paper_datasets_frozen_source_20261020_a7c4_v1.zip
 ```
 
 Use this new private Kaggle dataset title:
@@ -28,7 +28,7 @@ one. The launcher finds files by name, so the mount folder/slug does not matter.
    Budget roughly 1–4 hours for this first TREC-COVID run; this is an estimate,
    not a measured runtime guarantee. Wait for the download link.
 5. Download `artifacts/downloads/trec_covid_paper_benchmark_outputs.zip` and put it in
-   `C:\Users\user\Desktop\rag-research-alone\`. Send its filename in chat.
+   the repository root. Send its filename in chat.
 
 If you interrupt the cell, rerun it with the same dataset while its working
 files remain available. Completed query repetitions are checkpointed; earlier

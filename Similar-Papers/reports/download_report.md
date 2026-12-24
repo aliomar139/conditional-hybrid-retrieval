@@ -3,8 +3,8 @@
 - **Total Unique Papers Deduplicated**: 146
 - **Successfully Downloaded**: 106 (72.6%)
 - **Paywalled / Non-OA (Proprietary / Closed Access)**: 40 (27.4%)
-- **Storage Directory**: `C:\Users\user\Desktop\M2-Porjects\rag-research\Similar-Papers\downloaded_papers`
-- **Catalog Index File**: `C:\Users\user\Desktop\M2-Porjects\rag-research\Similar-Papers\downloaded_papers_index.csv`
+- **Storage Directory**: `Similar-Papers\downloaded_papers`
+- **Catalog Index File**: `Similar-Papers\downloaded_papers_index.csv`
 
 ## Download Summary Table
 
