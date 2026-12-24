@@ -3,7 +3,7 @@ name: Publish demo page
 on:
   push:
     branches: [main]
-    paths: [demo/web/**, demo/build_site.py, final_results/**, .github/workflows/pages.yml]
+    paths: [demo/web/**, demo/build_site.py, final_results/**, docs/images/social.png, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:

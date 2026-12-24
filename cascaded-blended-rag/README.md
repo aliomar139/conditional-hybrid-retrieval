@@ -6,7 +6,7 @@
 | [experiments](experiments/README.md) | Numbered historical and final runners |
 | [results](results/README.md) | Compact reports, frozen assets and local bulk records |
 | [data](data/README.md) | Local datasets and generated indexes |
-| [tests](tests/README.md) | Existing focused checks; not executed during submission cleanup |
+| [tests](tests/README.md) | Checks for routing, calibration, exports and downloads |
 
 Numbered scripts stay at their recorded locations because protocols and
 cross-script imports depend on those paths. Several source/protocol assets

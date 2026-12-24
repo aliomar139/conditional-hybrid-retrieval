@@ -79,8 +79,8 @@ async function search(event) {
     const response = await fetch("api/search", {
       method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({query: text}),
     });
-    const body = await response.json();
-    if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : "That text is too long.");
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : "The search failed. Try other words, or restart the server.");
     // The judged abstracts are known only for the test claims.
     if (recorded) {
       body.relevant = recorded.relevant;
