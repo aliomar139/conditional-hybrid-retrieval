@@ -14,7 +14,7 @@ supplemental later records, then scores without running any retriever.
 ## Upload
 
 ```text
-C:\Users\user\Desktop\rag-research-alone\notebooks\kaggle_fast_finish_v1\fast_finish_indexed_20261021_d4a9_v1.zip
+notebooks\kaggle_fast_finish_v1\fast_finish_indexed_20261021_d4a9_v1.zip
 ```
 
 New private Kaggle dataset title:

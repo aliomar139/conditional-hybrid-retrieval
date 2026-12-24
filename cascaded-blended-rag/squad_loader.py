@@ -19,10 +19,11 @@ def download_and_load_squad(data_dir: str = "data/raw") -> Tuple[Dict[str, dict]
     if not os.path.exists(squad_path):
         print(f"Downloading SQuAD v1.1 dev set from {SQUAD_DEV_URL}...")
         ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
-        with urllib.request.urlopen(SQUAD_DEV_URL, context=ctx) as response, open(squad_path, "wb") as f:
-            f.write(response.read())
+        # Read everything first, so an interrupted download leaves no broken file.
+        with urllib.request.urlopen(SQUAD_DEV_URL, context=ctx) as response:
+            content = response.read()
+        with open(squad_path, "wb") as out_file:
+            out_file.write(content)
         print("SQuAD download complete.")
 
     with open(squad_path, "r", encoding="utf-8") as f:

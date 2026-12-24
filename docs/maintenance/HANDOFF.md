@@ -13,7 +13,7 @@ covers the indexed implementation, its results and references. The deck has
 19 main slides and four appendices. Wait for the next specific request before
 starting experiments or changing the release further.
 
-Active workspace: `C:\Users\user\Desktop\rag-research-alone`, Windows PowerShell.
+Active workspace: the repository root, Windows PowerShell.
 The older IDE path under `M2-Porjects\rag-research` is not this active workspace.
 
 At handoff creation, before adding this file:
@@ -26,7 +26,7 @@ At handoff creation, before adding this file:
 ## 2. How to work with this user
 
 The user explicitly enabled the **i-have-adhd** skill. Its source is
-`C:\Users\user\.agents\skills\i-have-adhd\SKILL.md`. Read it if available.
+`~\.agents\skills\i-have-adhd\SKILL.md`. Read it if available.
 
 1. Lead with the answer or a concrete next action. Explain research in plain language, with short sections and small tables.
 2. Give numbered implementation steps and exact copyable code when work is required. End unfinished work with one specific next action.
@@ -328,8 +328,8 @@ runtime. Exact PowerShell commands and environment overrides are in the
 submission guide. Windows runtime binaries currently live under:
 
 ```text
-C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe
-C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe
+~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe
+~\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe
 ```
 
 In this Windows sandbox, deck authoring renders the candidate and all slides,

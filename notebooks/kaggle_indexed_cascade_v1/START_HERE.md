@@ -11,7 +11,7 @@ working files: they contain the corpus indexes needed by this short follow-up.
 File:
 
 ```text
-C:\Users\user\Desktop\rag-research-alone\notebooks\kaggle_indexed_cascade_v1\indexed_cascade_source_20261021_b8e6_v1.zip
+notebooks\kaggle_indexed_cascade_v1\indexed_cascade_source_20261021_b8e6_v1.zip
 ```
 
 New private Kaggle dataset title:

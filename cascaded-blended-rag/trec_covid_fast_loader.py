@@ -22,10 +22,11 @@ def load_trec_covid_fast(data_dir: str = "data/raw", max_docs: int = 5000) -> Tu
     if not os.path.exists(corpus_path):
         print(f"Downloading TREC-COVID dataset from {TREC_COVID_URL}...")
         ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
-        with urllib.request.urlopen(TREC_COVID_URL, context=ctx) as response, open(zip_path, 'wb') as out_file:
-            out_file.write(response.read())
+        # Read everything first, so an interrupted download leaves no broken file.
+        with urllib.request.urlopen(TREC_COVID_URL, context=ctx) as response:
+            content = response.read()
+        with open(zip_path, "wb") as out_file:
+            out_file.write(content)
         print("Extracting TREC-COVID...")
         with zipfile.ZipFile(zip_path, "r") as zf:
             zf.extractall(data_dir)

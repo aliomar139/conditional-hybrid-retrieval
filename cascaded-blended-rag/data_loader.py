@@ -30,10 +30,11 @@ def download_and_load_scifact(
     if not os.path.exists(scifact_dir):
         print(f"Downloading SciFact dataset from {SCIFACT_URL}...")
         ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
-        with urllib.request.urlopen(SCIFACT_URL, context=ctx) as response, open(zip_path, 'wb') as out_file:
-            out_file.write(response.read())
+        # Read everything first, so an interrupted download leaves no broken file.
+        with urllib.request.urlopen(SCIFACT_URL, context=ctx) as response:
+            content = response.read()
+        with open(zip_path, "wb") as out_file:
+            out_file.write(content)
         print("Extracting SciFact...")
 
         with zipfile.ZipFile(zip_path, "r") as zf:

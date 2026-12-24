@@ -1,65 +1,87 @@
 # Conditional Hybrid Retrieval
 
-**A master's research project on deciding when a search system should spend the extra cost of neural retrieval.**
+**A search pipeline that runs keyword search first, then decides whether slower neural search is worth the time for that query.**
 
-This repository contains our reproduction of the blended retrieval approach from the selected paper, experiments with a BM25-first cascade, and the final paper and presentation. The cascade uses an explicit decision rule to decide whether to run a second retrieval stage. We also implemented indexed BM25 fusion, which reduced the cost of the lexical baseline.
+[![Tests](https://github.com/aliomar139/rag-research/actions/workflows/tests.yml/badge.svg)](https://github.com/aliomar139/rag-research/actions/workflows/tests.yml)
 
-**Authors:** Ali Omar, Abdallah Mestrah, and Abbas Yazbek. **Supervisor:** Dr. Ahmad Abboud. **Institution:** Lebanese University.
+![The demo: a claim is searched, the gate compares the predicted gain with its limit, and the skipped steps are shown](docs/images/demo.gif)
 
-## Start here
+[**Open the demo**](https://aliomar139.github.io/rag-research/) · [Paper](final_results/conditional_retrieval_paper.pdf) · [Slides](https://aliomar139.github.io/rag-research/final_results/conditional_retrieval.html) · [Four-page summary](final_results/research_showcase_4page.pdf)
 
-- [Final results and experiment index](final_results/README.md): paper, showcase, and links to all 32 experiment scripts.
-- [Research paper](final_results/conditional_retrieval_paper.pdf)
-- [Four-page overview](final_results/research_showcase_4page.pdf)
-- [HTML paper](final_results/conditional_retrieval.html)
-- [Numbered experiment scripts](cascaded-blended-rag/experiments/)
-- [Code and implementation notes](cascaded-blended-rag/README.md)
-- [Reproduction guide](docs/reproducibility/README.md)
+The online demo replays real results for 300 test claims. To search for anything you like, run it on your computer.
+
+## Run it
+
+You need Python 3.12 and about 4 GB of free disk space. No GPU is needed.
+
+```bash
+git clone https://github.com/aliomar139/rag-research.git
+cd rag-research
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r demo/requirements.txt
+python demo/app.py
+```
+
+Then open http://localhost:8000. The first start downloads the models and data (about 600 MB). There is also a [Dockerfile](demo/Dockerfile), with its commands at the top.
+
+## How it works
+
+![A query goes through indexed BM25 and an 11-feature gate. A low predicted gain returns the BM25 results. A higher one also runs dense and SPLADE search and combines the rankings](final_results/assets/pipeline.png)
+
+Hybrid search usually runs every retriever for every query and combines the rankings. We asked whether each query needs that.
+
+1. **BM25** (keyword search) runs first. We wrote an indexed version that gives the same scores much faster.
+2. **The gate**, a small Ridge regression, reads 11 cheap features such as the top scores and how rare the words are. It predicts how much recall the neural searches would add.
+3. **Below a limit**, the BM25 results are returned. **Above it**, MiniLM dense search and SPLADE also run, and reciprocal rank fusion combines all three rankings.
+
+The gate was trained once on NFCorpus and then frozen. Every other dataset uses it without retraining.
 
 ## What we measured
 
-The results below come from our Python implementation and compare retrieval configurations on the same project datasets. They show an improvement over our reproduced baseline in these experiments; they are not direct timing measurements of the original Elasticsearch and ELSER system.
+Each row compares against full fusion with the same fast BM25, so the gain comes from the gate alone. Times are from a T4 GPU.
 
-| Evaluation | Comparison | Result |
-|:--|:--|--:|
-| TREC-COVID, all 50 queries | Selected cascade vs equally indexed fusion | **1.24x faster**, retaining 96.68% of fusion Recall@100 |
-| SQuAD, declared 256-question sample | Fastest tested cascade vs indexed fusion | **1.59x faster**, retaining 99.22% of fusion Recall@100 |
+| Dataset | Method | Recall@100 kept | Speed |
+|:--|:--|--:|--:|
+| TREC-COVID, all 50 queries | **Cascade, main setting (99% aim)** | 96.68% | **1.24x** |
+| | SPLADE alone | 104.69% | 1.73x |
+| SQuAD, 256 sampled questions | **Cascade, main setting (99% aim)** | 100.00% | **1.04x** |
+| | Cascade, fastest setting (90% aim) | 99.22% | 1.59x |
+| | SPLADE alone | 98.83% | 1.74x |
 
-The indexed fusion implementation also changes the baseline cost, so speedups against our original, non-indexed fusion include both the indexing work and the cascade decision. The table uses equally indexed fusion to show the added cascade gain separately. The comparisons measure retrieval time and recall; they don't establish answer quality or speedups on the original paper's ELSER stack. Full NQ and HotpotQA evaluations remain pending. See the [final results guide](final_results/README.md) and [paper](final_results/conditional_retrieval_paper.pdf) for protocols, other settings, and limitations.
+**The cascade beats full fusion on time, but it is not always the best choice.** On TREC-COVID, SPLADE alone was faster and found more. The gate also missed its 99% aim there. The main setting was fixed before the final timing runs, but by then we already knew the TREC-COVID recall results.
 
-## Repository map
+The [results guide](final_results/README.md) lists every setting, and the [paper](final_results/conditional_retrieval_paper.pdf) explains the method and limits.
 
-| Path | Contents |
+## Limits
+
+- We measured finding documents. We did not measure the quality of answers written from them.
+- This is our own Python version with MiniLM and SPLADE. It is not the Elasticsearch and ELSER system of the [Blended RAG paper](https://arxiv.org/abs/2404.07220) that we started from, and the speeds do not compare with that system.
+- Full NQ and HotpotQA runs have not been done.
+
+## Reproduce the results
+
+To rebuild the paper's figures from the saved reports, without a GPU or any dataset:
+
+```bash
+pip install -r requirements/analysis.txt
+python cascaded-blended-rag/experiments/32_prepare_report_assets.py
+```
+
+The [reproduction guide](docs/reproducibility/README.md) covers new measurements, which we ran on [Kaggle](notebooks/README.md).
+
+| Folder | Contents |
 |:--|:--|
-| [`cascaded-blended-rag/src/`](cascaded-blended-rag/src/) | Retrieval, indexed BM25, and routing implementation |
-| [`cascaded-blended-rag/experiments/`](cascaded-blended-rag/experiments/) | Numbered experiment scripts; descriptions and links to all runs are in the final results guide |
-| [`cascaded-blended-rag/results/`](cascaded-blended-rag/results/) | Saved reports, protocols, and validation records |
-| [`final_results/`](final_results/) | Paper, showcase, presentation, and release guide |
-| [`docs/`](docs/README.md) | Manuscript source, reproducibility notes, findings, and project history |
-| [`notebooks/`](notebooks/README.md) | Kaggle workflows and legacy notebooks |
-| [`requirements/`](requirements/) | Dependency lists for analysis and benchmarking |
+| [`demo/`](demo/) | The page, its server and the recorded results |
+| [`cascaded-blended-rag/`](cascaded-blended-rag/README.md) | Search code, 32 numbered experiments, saved results and tests |
+| [`final_results/`](final_results/README.md) | Paper, slides and figures |
+| [`docs/`](docs/README.md) | Manuscript, findings and project history |
+| [`notebooks/`](notebooks/README.md) | Kaggle workflows |
 
-## Reproduce and inspect
+To work on the code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Open the paper or the four-page overview to review the results without installing anything. To rebuild the figures from the saved reports, run these commands with Python 3.12 from the repository root.
+## Authors and license
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements/analysis.txt
-.\.venv\Scripts\python.exe cascaded-blended-rag/experiments/32_prepare_report_assets.py
-```
+Ali Omar, Abdallah Mestrah and Abbas Yazbek. Supervised by Dr. Ahmad Abboud, Lebanese University.
 
-On macOS or Linux, use `.venv/bin/python` for the last two commands. The figures and comparison tables go to `docs/figures/`. This step uses saved reports. For new retrieval timings or per-query verification, use the [reproduction guide](docs/reproducibility/README.md) and the [Kaggle workflows](notebooks/README.md). They explain how to obtain the corpora, models, and benchmark exports.
-
-Run the repository audit and build a shareable archive with:
-
-```powershell
-python tools/check_repository.py
-python tools/build_submission.py
-```
-
-The audit checks repository links, shareable files, and frozen source fingerprints. The archive is written to `artifacts/submission/`.
-
-## Study scope
-
-This is an engineering reproduction and extension using our Python retrieval setup. Its measurements support conclusions about the evaluated datasets and configurations. They do not by themselves show that the proposed cascade improves the original paper's system or preserves downstream answer quality.
+The code is under the [MIT license](LICENSE). SPLADE and SciFact, which the demo uses, are for non-commercial use only. See [THIRD_PARTY.md](THIRD_PARTY.md).
